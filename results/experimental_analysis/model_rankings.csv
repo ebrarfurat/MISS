@@ -1,0 +1,13 @@
+scenario_id,model,total_cost_rank,service_level_pct_rank,unmet_demand_rank,expired_quantity_rank,expiry_loss_cost_rank
+S1,ARIMA,2,2,2,1,1
+S1,SMA,3,3,3,1,1
+S1,XGBoost,1,1,1,1,1
+S2,ARIMA,2,2,2,1,1
+S2,SMA,3,3,3,1,1
+S2,XGBoost,1,1,1,1,1
+S3,ARIMA,2,2,2,1,1
+S3,SMA,3,3,3,1,1
+S3,XGBoost,1,1,1,1,1
+S4,ARIMA,2,2,2,1,1
+S4,SMA,3,3,3,2,2
+S4,XGBoost,1,1,1,3,3

@@ -1,0 +1,3 @@
+scenario_id,policy,sku_id,affected_replications,total_expired_quantity,total_expiry_loss_cost,maximum_expired_quantity
+S4,MIP,SKU_17,3,4,5774.26474,2
+S4,Simple Reorder,SKU_17,23,98,141469.48613,11

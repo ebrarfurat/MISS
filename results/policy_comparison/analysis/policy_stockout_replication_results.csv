@@ -1,0 +1,241 @@
+scenario_id,policy,replication_id,sku_stockout_days,calendar_stockout_days
+S1,MIP,1,263,186
+S1,MIP,2,261,189
+S1,MIP,3,248,178
+S1,MIP,4,264,187
+S1,MIP,5,260,181
+S1,MIP,6,257,181
+S1,MIP,7,258,185
+S1,MIP,8,253,185
+S1,MIP,9,264,194
+S1,MIP,10,264,196
+S1,MIP,11,250,171
+S1,MIP,12,266,186
+S1,MIP,13,291,205
+S1,MIP,14,279,213
+S1,MIP,15,263,186
+S1,MIP,16,269,189
+S1,MIP,17,268,192
+S1,MIP,18,270,186
+S1,MIP,19,244,176
+S1,MIP,20,262,188
+S1,MIP,21,273,199
+S1,MIP,22,251,181
+S1,MIP,23,282,203
+S1,MIP,24,287,202
+S1,MIP,25,265,192
+S1,MIP,26,238,173
+S1,MIP,27,221,167
+S1,MIP,28,290,210
+S1,MIP,29,283,203
+S1,MIP,30,246,173
+S1,Simple Reorder,1,43,27
+S1,Simple Reorder,2,42,26
+S1,Simple Reorder,3,32,21
+S1,Simple Reorder,4,33,18
+S1,Simple Reorder,5,32,22
+S1,Simple Reorder,6,29,21
+S1,Simple Reorder,7,35,21
+S1,Simple Reorder,8,35,25
+S1,Simple Reorder,9,32,16
+S1,Simple Reorder,10,33,19
+S1,Simple Reorder,11,28,20
+S1,Simple Reorder,12,30,18
+S1,Simple Reorder,13,30,21
+S1,Simple Reorder,14,33,25
+S1,Simple Reorder,15,36,24
+S1,Simple Reorder,16,26,12
+S1,Simple Reorder,17,31,21
+S1,Simple Reorder,18,32,19
+S1,Simple Reorder,19,38,28
+S1,Simple Reorder,20,26,16
+S1,Simple Reorder,21,29,20
+S1,Simple Reorder,22,20,17
+S1,Simple Reorder,23,37,24
+S1,Simple Reorder,24,33,19
+S1,Simple Reorder,25,36,20
+S1,Simple Reorder,26,31,20
+S1,Simple Reorder,27,35,22
+S1,Simple Reorder,28,46,31
+S1,Simple Reorder,29,35,26
+S1,Simple Reorder,30,33,27
+S2,MIP,1,317,185
+S2,MIP,2,303,183
+S2,MIP,3,306,180
+S2,MIP,4,310,190
+S2,MIP,5,324,193
+S2,MIP,6,298,181
+S2,MIP,7,345,204
+S2,MIP,8,314,192
+S2,MIP,9,316,203
+S2,MIP,10,327,200
+S2,MIP,11,319,172
+S2,MIP,12,290,192
+S2,MIP,13,327,207
+S2,MIP,14,342,211
+S2,MIP,15,294,181
+S2,MIP,16,317,198
+S2,MIP,17,329,198
+S2,MIP,18,344,196
+S2,MIP,19,304,183
+S2,MIP,20,314,188
+S2,MIP,21,305,197
+S2,MIP,22,328,191
+S2,MIP,23,318,209
+S2,MIP,24,341,194
+S2,MIP,25,331,187
+S2,MIP,26,278,173
+S2,MIP,27,279,170
+S2,MIP,28,312,215
+S2,MIP,29,342,208
+S2,MIP,30,313,180
+S2,Simple Reorder,1,57,32
+S2,Simple Reorder,2,66,35
+S2,Simple Reorder,3,55,34
+S2,Simple Reorder,4,46,27
+S2,Simple Reorder,5,55,35
+S2,Simple Reorder,6,39,29
+S2,Simple Reorder,7,61,40
+S2,Simple Reorder,8,47,33
+S2,Simple Reorder,9,57,29
+S2,Simple Reorder,10,66,38
+S2,Simple Reorder,11,47,33
+S2,Simple Reorder,12,36,24
+S2,Simple Reorder,13,38,26
+S2,Simple Reorder,14,55,41
+S2,Simple Reorder,15,60,38
+S2,Simple Reorder,16,46,27
+S2,Simple Reorder,17,52,36
+S2,Simple Reorder,18,65,38
+S2,Simple Reorder,19,52,36
+S2,Simple Reorder,20,51,34
+S2,Simple Reorder,21,42,28
+S2,Simple Reorder,22,66,38
+S2,Simple Reorder,23,50,33
+S2,Simple Reorder,24,77,39
+S2,Simple Reorder,25,72,39
+S2,Simple Reorder,26,39,26
+S2,Simple Reorder,27,50,33
+S2,Simple Reorder,28,57,43
+S2,Simple Reorder,29,61,37
+S2,Simple Reorder,30,52,38
+S3,MIP,1,677,307
+S3,MIP,2,641,306
+S3,MIP,3,601,293
+S3,MIP,4,663,311
+S3,MIP,5,731,319
+S3,MIP,6,609,290
+S3,MIP,7,709,317
+S3,MIP,8,718,317
+S3,MIP,9,658,310
+S3,MIP,10,672,303
+S3,MIP,11,726,319
+S3,MIP,12,732,316
+S3,MIP,13,739,318
+S3,MIP,14,687,307
+S3,MIP,15,718,318
+S3,MIP,16,656,310
+S3,MIP,17,685,308
+S3,MIP,18,715,311
+S3,MIP,19,713,324
+S3,MIP,20,706,322
+S3,MIP,21,712,322
+S3,MIP,22,708,320
+S3,MIP,23,749,330
+S3,MIP,24,705,301
+S3,MIP,25,709,314
+S3,MIP,26,713,314
+S3,MIP,27,666,303
+S3,MIP,28,765,325
+S3,MIP,29,688,309
+S3,MIP,30,631,289
+S3,Simple Reorder,1,125,56
+S3,Simple Reorder,2,122,58
+S3,Simple Reorder,3,116,60
+S3,Simple Reorder,4,117,56
+S3,Simple Reorder,5,131,68
+S3,Simple Reorder,6,106,44
+S3,Simple Reorder,7,115,53
+S3,Simple Reorder,8,114,56
+S3,Simple Reorder,9,121,59
+S3,Simple Reorder,10,126,66
+S3,Simple Reorder,11,116,60
+S3,Simple Reorder,12,125,69
+S3,Simple Reorder,13,113,57
+S3,Simple Reorder,14,126,69
+S3,Simple Reorder,15,120,59
+S3,Simple Reorder,16,107,54
+S3,Simple Reorder,17,100,45
+S3,Simple Reorder,18,115,56
+S3,Simple Reorder,19,107,53
+S3,Simple Reorder,20,104,47
+S3,Simple Reorder,21,115,59
+S3,Simple Reorder,22,104,58
+S3,Simple Reorder,23,123,57
+S3,Simple Reorder,24,133,68
+S3,Simple Reorder,25,123,58
+S3,Simple Reorder,26,117,58
+S3,Simple Reorder,27,119,56
+S3,Simple Reorder,28,130,65
+S3,Simple Reorder,29,124,64
+S3,Simple Reorder,30,109,59
+S4,MIP,1,263,186
+S4,MIP,2,261,189
+S4,MIP,3,248,178
+S4,MIP,4,264,187
+S4,MIP,5,260,181
+S4,MIP,6,257,181
+S4,MIP,7,258,185
+S4,MIP,8,253,185
+S4,MIP,9,264,194
+S4,MIP,10,264,196
+S4,MIP,11,250,171
+S4,MIP,12,266,186
+S4,MIP,13,291,205
+S4,MIP,14,279,213
+S4,MIP,15,263,186
+S4,MIP,16,269,189
+S4,MIP,17,268,192
+S4,MIP,18,270,186
+S4,MIP,19,244,176
+S4,MIP,20,262,188
+S4,MIP,21,273,199
+S4,MIP,22,251,181
+S4,MIP,23,282,203
+S4,MIP,24,287,202
+S4,MIP,25,265,192
+S4,MIP,26,238,173
+S4,MIP,27,221,167
+S4,MIP,28,290,210
+S4,MIP,29,284,203
+S4,MIP,30,246,173
+S4,Simple Reorder,1,43,27
+S4,Simple Reorder,2,42,26
+S4,Simple Reorder,3,32,21
+S4,Simple Reorder,4,34,19
+S4,Simple Reorder,5,32,22
+S4,Simple Reorder,6,31,23
+S4,Simple Reorder,7,36,22
+S4,Simple Reorder,8,36,26
+S4,Simple Reorder,9,33,17
+S4,Simple Reorder,10,34,20
+S4,Simple Reorder,11,26,18
+S4,Simple Reorder,12,28,16
+S4,Simple Reorder,13,31,22
+S4,Simple Reorder,14,33,25
+S4,Simple Reorder,15,37,25
+S4,Simple Reorder,16,29,15
+S4,Simple Reorder,17,31,21
+S4,Simple Reorder,18,32,19
+S4,Simple Reorder,19,38,28
+S4,Simple Reorder,20,26,16
+S4,Simple Reorder,21,29,20
+S4,Simple Reorder,22,17,14
+S4,Simple Reorder,23,39,26
+S4,Simple Reorder,24,33,19
+S4,Simple Reorder,25,36,20
+S4,Simple Reorder,26,31,20
+S4,Simple Reorder,27,35,22
+S4,Simple Reorder,28,46,31
+S4,Simple Reorder,29,35,26
+S4,Simple Reorder,30,33,27

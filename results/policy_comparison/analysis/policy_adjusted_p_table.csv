@@ -1,0 +1,6 @@
+metric,S1,S2,S3,S4
+total_cost,0.0004,0.0004,0.0004,0.0004
+service_level_pct,0.0004,0.0004,0.0004,0.0004
+unmet_demand,0.0004,0.0004,0.0004,0.0004
+expired_quantity,1.0,1.0,1.0,0.0004
+expiry_loss_cost,1.0,1.0,1.0,0.0004

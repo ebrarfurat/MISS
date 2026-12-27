@@ -1,0 +1,21 @@
+﻿scenario_id,stock_metric,best_forecast_models,best_stock_models,common_best_model_exists,ranking_mismatch
+S1,total_cost_mean,ARIMA,XGBoost,False,True
+S1,service_level_pct_mean,ARIMA,XGBoost,False,True
+S1,unmet_demand_mean,ARIMA,XGBoost,False,True
+S1,expired_quantity_mean,ARIMA,ARIMA / SMA / XGBoost,True,False
+S1,expiry_loss_cost_mean,ARIMA,ARIMA / SMA / XGBoost,True,False
+S2,total_cost_mean,XGBoost,XGBoost,True,False
+S2,service_level_pct_mean,XGBoost,XGBoost,True,False
+S2,unmet_demand_mean,XGBoost,XGBoost,True,False
+S2,expired_quantity_mean,XGBoost,ARIMA / SMA / XGBoost,True,False
+S2,expiry_loss_cost_mean,XGBoost,ARIMA / SMA / XGBoost,True,False
+S3,total_cost_mean,ARIMA,XGBoost,False,True
+S3,service_level_pct_mean,ARIMA,XGBoost,False,True
+S3,unmet_demand_mean,ARIMA,XGBoost,False,True
+S3,expired_quantity_mean,ARIMA,ARIMA / SMA / XGBoost,True,False
+S3,expiry_loss_cost_mean,ARIMA,ARIMA / SMA / XGBoost,True,False
+S4,total_cost_mean,ARIMA,XGBoost,False,True
+S4,service_level_pct_mean,ARIMA,XGBoost,False,True
+S4,unmet_demand_mean,ARIMA,XGBoost,False,True
+S4,expired_quantity_mean,ARIMA,ARIMA,True,False
+S4,expiry_loss_cost_mean,ARIMA,ARIMA,True,False

@@ -1,0 +1,28 @@
+{
+    "selection_metric": "MAE",
+    "selection_period": "validation",
+    "forecast_horizon": 14,
+    "active_models": [
+        "SMA",
+        "ARIMA",
+        "XGBoost"
+    ],
+    "SMA": {
+        "window": 28
+    },
+    "ARIMA": {
+        "order": [
+            0,
+            1,
+            1
+        ]
+    },
+    "XGBoost": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.05
+    },
+    "LSTM": {
+        "status": "suspended"
+    }
+}

@@ -1,0 +1,8 @@
+﻿decision_id,decision,reason,proposal_alignment,limitation
+TD01,LSTM modelinin askıya alınması,Veri yeterliliği ve hesaplama olanaklarına ilişkin değerlendirme.,CONDITIONAL_SCOPE,Derin öğrenme yöntemleri nihai deneylerde değerlendirilmemiştir.
+TD02,Haftalık MIP yeniden planlama,Toplam optimizasyon hesaplama yükünün sınırlandırılması.,ROLLING_HORIZON_IMPLEMENTATION,Basit politika günlük kontrol yaparken MIP haftalık yeniden planlanmaktadır.
+TD03,MIP çözüm süresi sınırlandırması,Uzun çözüm sürelerinin kontrol edilmesi.,RISK_MANAGEMENT_B_PLAN,Bazı planlarda optimal çözüm yerine geçerli uygulanabilir çözüm kullanılmıştır.
+TD04,Minimum stok ceza mekanizması,Model uygulanabilirliğinin korunması.,RISK_MANAGEMENT_B_PLAN,Minimum stok seviyesi her durumda kesin bir alt sınır değildir.
+TD05,Miat gruplaması,MIP modelinin hesaplama karmaşıklığının azaltılması.,RISK_MANAGEMENT_B_PLAN,MIP planlamasında gruplama kullanılırken FEFO simülasyonunda lot ayrıntısı korunur.
+TD06,Ortak senaryo tahminleri,"S1, S3 ve S4 talep serilerinin aynı olması.",CONTROLLED_EXPERIMENT_DESIGN,Bu senaryolar bağımsız tahmin deneyleri olarak değerlendirilemez.
+TD07,Basit politikanın sabit sipariş parametreleri,Eğitim ve doğrulama döneminden belirlenen parametrelerin testte korunması.,PARTIAL_ALIGNMENT,"Basit politika doğrulama tahminlerinden elde edilen sabit parametreleri, MIP ise güncellenen test tahminlerini kullanmaktadır."

@@ -1,0 +1,5 @@
+﻿scenario_id,MAE,RMSE,MASE,total_cost_mean,service_level_pct_mean,unmet_demand_mean,expired_quantity_mean,expiry_loss_cost_mean
+S1,ARIMA,ARIMA,ARIMA,XGBoost,XGBoost,XGBoost,ARIMA / SMA / XGBoost,ARIMA / SMA / XGBoost
+S2,XGBoost,ARIMA,XGBoost,XGBoost,XGBoost,XGBoost,ARIMA / SMA / XGBoost,ARIMA / SMA / XGBoost
+S3,ARIMA,ARIMA,ARIMA,XGBoost,XGBoost,XGBoost,ARIMA / SMA / XGBoost,ARIMA / SMA / XGBoost
+S4,ARIMA,ARIMA,ARIMA,XGBoost,XGBoost,XGBoost,ARIMA,ARIMA

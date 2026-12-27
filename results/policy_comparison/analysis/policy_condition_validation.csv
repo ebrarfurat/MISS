@@ -1,0 +1,3 @@
+policy,daily_records,initial_stock_records,demand_errors,initial_stock_errors,penalty_errors,duplicate_daily_keys
+Simple Reorder,876000,2400,0,0,0,0
+MIP,876000,2400,0,0,0,0

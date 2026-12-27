@@ -1,0 +1,33 @@
+﻿scenario_id,metric,best_models,best_value,tied_model_count
+S1,MAE,ARIMA,7.162287748851227,1
+S1,RMSE,ARIMA,13.09510769526938,1
+S1,MASE,ARIMA,0.7488416538158243,1
+S1,total_cost_mean,XGBoost,64896314.343417965,1
+S1,service_level_pct_mean,XGBoost,97.82338555914689,1
+S1,unmet_demand_mean,XGBoost,3592.3,1
+S1,expired_quantity_mean,ARIMA / SMA / XGBoost,0.0,3
+S1,expiry_loss_cost_mean,ARIMA / SMA / XGBoost,0.0,3
+S2,MAE,XGBoost,7.97670319038806,1
+S2,RMSE,ARIMA,14.801541819846369,1
+S2,MASE,XGBoost,0.8368706045836679,1
+S2,total_cost_mean,XGBoost,70406358.048387,1
+S2,service_level_pct_mean,XGBoost,96.09016844056522,1
+S2,unmet_demand_mean,XGBoost,6736.8,1
+S2,expired_quantity_mean,ARIMA / SMA / XGBoost,0.0,3
+S2,expiry_loss_cost_mean,ARIMA / SMA / XGBoost,0.0,3
+S3,MAE,ARIMA,7.162287748851227,1
+S3,RMSE,ARIMA,13.09510769526938,1
+S3,MASE,ARIMA,0.7488416538158243,1
+S3,total_cost_mean,XGBoost,73319321.84389502,1
+S3,service_level_pct_mean,XGBoost,92.50638641560715,1
+S3,unmet_demand_mean,XGBoost,12365.533333333333,1
+S3,expired_quantity_mean,ARIMA / SMA / XGBoost,0.0,3
+S3,expiry_loss_cost_mean,ARIMA / SMA / XGBoost,0.0,3
+S4,MAE,ARIMA,7.162287748851227,1
+S4,RMSE,ARIMA,13.09510769526938,1
+S4,MASE,ARIMA,0.7488416538158243,1
+S4,total_cost_mean,XGBoost,64897249.50314628,1
+S4,service_level_pct_mean,XGBoost,97.82344671025066,1
+S4,unmet_demand_mean,XGBoost,3592.2,1
+S4,expired_quantity_mean,ARIMA,0.1333333333333333,1
+S4,expiry_loss_cost_mean,ARIMA,192.4754913333333,1

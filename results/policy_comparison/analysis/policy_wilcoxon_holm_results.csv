@@ -1,0 +1,21 @@
+scenario_id,metric,reference_policy,comparison_policy,paired_count,nonzero_difference_count,zero_difference_count,mean_difference,median_difference,wilcoxon_statistic,p_value,test_status,p_value_holm,reject_null_hypothesis,statistical_conclusion
+S1,total_cost,Simple Reorder,MIP,30,30,0,2360984.3485334315,2340090.3301209845,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S1,service_level_pct,Simple Reorder,MIP,30,30,0,-1.7856110535033334,-1.76367816125,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S1,unmet_demand,Simple Reorder,MIP,30,30,0,2946.866666666667,2897.0,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S1,expired_quantity,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S1,expiry_loss_cost,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S2,total_cost,Simple Reorder,MIP,30,30,0,4247355.982186616,4183555.7796269804,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S2,service_level_pct,Simple Reorder,MIP,30,30,0,-2.885409402723334,-2.91271434295,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S2,unmet_demand,Simple Reorder,MIP,30,30,0,4968.866666666667,5001.0,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S2,expired_quantity,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S2,expiry_loss_cost,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S3,total_cost,Simple Reorder,MIP,30,30,0,8792187.590207824,8751568.360010572,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S3,service_level_pct,Simple Reorder,MIP,30,30,0,-5.667032594993333,-5.59442077175,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S3,unmet_demand,Simple Reorder,MIP,30,30,0,9350.933333333332,9226.0,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S3,expired_quantity,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S3,expiry_loss_cost,Simple Reorder,MIP,30,0,30,0.0,0.0,,1.0,ALL_DIFFERENCES_ZERO,1.0,False,ALL_DIFFERENCES_ZERO
+S4,total_cost,Simple Reorder,MIP,30,30,0,2356060.648884947,2332891.1184592173,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S4,service_level_pct,Simple Reorder,MIP,30,30,0,-1.7855499022233334,-1.76306606125,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S4,unmet_demand,Simple Reorder,MIP,30,30,0,2946.766666666667,2896.0,0.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S4,expired_quantity,Simple Reorder,MIP,30,24,6,-3.1333333333333333,-3.0,2.0,2e-05,TESTED,0.0004,True,SIGNIFICANT
+S4,expiry_loss_cost,Simple Reorder,MIP,30,24,6,-4523.174046333334,-4330.698555,2.0,2e-05,TESTED,0.0004,True,SIGNIFICANT

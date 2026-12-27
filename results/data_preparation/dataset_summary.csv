@@ -1,0 +1,14 @@
+dataset,rows,columns,missing_values,duplicate_rows
+sku_parameters,20,21,0,0
+historical_demand,14620,6,0,0
+train_demand,10940,5,0,0
+validation_demand,3680,5,0,0
+test_demand,219000,7,0,0
+scenario_demand,876000,8,0,0
+scenario_sku_parameters,80,22,0,0
+surge_parameters,30,6,0,0
+lead_time_offsets,219000,5,0,0
+scenario_lead_times,876000,8,0,0
+model_features,14060,18,0,0
+train_features,10380,18,0,0
+validation_features,3680,18,0,0

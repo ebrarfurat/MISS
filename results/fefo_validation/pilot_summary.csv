@@ -1,0 +1,2 @@
+initial_inventory,total_demand,fulfilled_demand,unmet_demand,expired_quantity,final_inventory,service_level
+80,75,65,10,15,0,0.8666666666666667

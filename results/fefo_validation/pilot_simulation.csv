@@ -1,0 +1,5 @@
+date,initial_inventory,daily_demand,fulfilled_demand,unmet_demand,expired_quantity,remaining_inventory
+2025-01-04,80,10,10,0,0,70
+2025-01-05,70,5,5,0,0,65
+2025-01-06,65,20,20,0,15,30
+2025-01-07,30,40,30,10,0,0

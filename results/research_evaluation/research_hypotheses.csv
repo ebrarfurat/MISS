@@ -1,0 +1,5 @@
+﻿hypothesis_id,hypothesis_name,evaluation_status,evidence,limitation
+H1,Tahmin Performansı,DESCRIPTIVELY_SUPPORTED,"SMA, ARIMA ve XGBoost modellerinin MAE, RMSE ve MASE sonuçları farklıdır.",LSTM değerlendirilmemiştir. Tahmin sonuçları için ayrıca istatistiksel anlamlılık testi uygulanmamıştır.
+H2,Stok Performansı,STATISTICALLY_SUPPORTED,Birincil deneyde 33 karşılaştırmada Holm düzeltmesi sonrasında anlamlı farklılık bulunmuştur.,Bütün model ve performans göstergelerinde anlamlı farklılık bulunmamıştır.
+H3,Tahmin Doğruluğu ve Stok Başarısı,DESCRIPTIVELY_SUPPORTED,Dört senaryonun üçünde en düşük MAE değerini sağlayan model en düşük toplam maliyeti sağlamamıştır.,"S3 ve S4, S1 ile aynı talep tahminlerini kullanmaktadır. Sıralama karşılaştırması tanımlayıcı niteliktedir."
+H4,Optimizasyonun Katkısı,PARTIALLY_SUPPORTED_WITH_LIMITATIONS,"MIP, S4 senaryosunda miat kaybını yaklaşık %95.92 azaltmıştır. Basit politika toplam maliyet, servis seviyesi ve karşılanamayan talep açısından daha başarılıdır.",Politikaların tahmin bilgilerini kullanma biçimleri ve yeniden planlama sıklıkları farklıdır. Optimizasyonun bağımsız etkisi tam olarak ayrıştırılamamıştır.

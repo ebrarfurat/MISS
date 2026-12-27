@@ -1,0 +1,101 @@
+:root {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+  color: #1e293b;
+  background: #f4f7fa;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Uygulamanın renk paleti */
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-light: #e6f4f1;
+
+  --sidebar: #132e38;
+  --background: #f4f7fa;
+  --surface: #ffffff;
+
+  --text-primary: #172e3b;
+  --text-secondary: #64748b;
+
+  --border: #e2e8f0;
+
+  --success: #16805b;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}

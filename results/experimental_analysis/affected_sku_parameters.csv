@@ -1,0 +1,5 @@
+sku_id,demand_profile,mean_daily_demand,k,seasonality_amplitude,nominal_lead_time,shelf_life_class,shelf_life_days,cost_class,unit_purchase_cost,annual_holding_rate,daily_holding_cost,fixed_order_cost,disposal_rate,disposal_cost,expiry_loss_cost,criticality,stockout_penalty_multiplier,stockout_penalty_cost,min_stock_days,min_stock_level,scenario_id
+SKU_17,intermittent,0.4,2,0.0,3,short,72,high,1435.67,0.1939,0.762675104109589,166.59,0.0055,7.896185,1443.566185,important,5.0,7178.35,5,2,S1
+SKU_17,intermittent,0.4,2,0.0,3,short,72,high,1435.67,0.1939,0.762675104109589,166.59,0.0055,7.896185,1443.566185,important,5.0,7178.35,5,2,S2
+SKU_17,intermittent,0.4,2,0.0,6,short,72,high,1435.67,0.1939,0.762675104109589,166.59,0.0055,7.896185,1443.566185,important,5.0,7178.35,5,2,S3
+SKU_17,intermittent,0.4,2,0.0,3,short,36,high,1435.67,0.1939,0.762675104109589,166.59,0.0055,7.896185,1443.566185,important,5.0,7178.35,5,2,S4

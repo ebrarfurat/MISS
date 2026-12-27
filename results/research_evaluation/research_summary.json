@@ -1,0 +1,39 @@
+{
+    "project_title": "İlaç Talep Tahmini ve Son Kullanma Tarihi Duyarlı Stok Optimizasyonu",
+    "program": "TUBITAK 2209-A",
+    "sku_count": 20,
+    "scenario_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+    ],
+    "active_models": [
+        "SMA",
+        "ARIMA",
+        "XGBoost"
+    ],
+    "suspended_models": [
+        "LSTM"
+    ],
+    "replication_count": 30,
+    "forecast_horizon": 14,
+    "test_days": 365,
+    "selected_secondary_model": "ARIMA",
+    "primary_simulation_count": 7200,
+    "additional_simple_policy_simulation_count": 2400,
+    "total_unique_final_simulations": 9600,
+    "total_daily_simulation_records": 3504000,
+    "primary_statistical_comparisons": 60,
+    "primary_significant_comparisons": 33,
+    "secondary_statistical_comparisons": 20,
+    "secondary_significant_comparisons": 14,
+    "h3_ranking_mismatch_count": 9,
+    "h3_total_comparison_count": 20,
+    "h3_supporting_scenario_count": 3,
+    "estimated_technical_progress_pct": 90.0,
+    "decision_support_system_completed": false,
+    "secondary_experiment_limitation": "Different forecast usage and planning frequencies",
+    "methodology_changed_in_this_notebook": false,
+    "new_simulations_performed": false
+}

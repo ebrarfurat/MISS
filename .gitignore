@@ -1,0 +1,77 @@
+# Python sanal ortami
+.venv/
+venv/
+
+# Python onbellek dosyalari
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Test onbellek dosyalari
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE dosyalari
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Ortam degiskenleri
+.env
+.env.*
+!.env.example
+
+# Node.js bagimliliklari
+node_modules/
+
+# Frontend derleme ciktilari
+src/frontend/dist/
+
+# ASP.NET Core derleme dosyalari
+bin/
+obj/
+
+# MISS calisma kayitlari
+.miss/
+*.log
+
+# SQLite gecici dosyalari ve yedekleri
+*.db-wal
+*.db-shm
+*.db-journal
+*_backup*.db
+
+# Windows sistem dosyalari
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Gelistirme sirasinda olusturulan gecici dosyalar
+/backend_integration_source.txt
+/persistence_source.txt
+/python_integration_source.txt
+/custom_analysis_result.json
+
+# Notebook yedek arsivi
+/notebooks.zip
+
+# SQLite veritabanlari
+*.db
+*.sqlite
+*.sqlite3
+
+# Buyuk deney ciktilari
+/results/inventory_simulation/
+/results/demand_forecasting/
+/results/policy_comparison/final_checkpoints/
+/results/policy_comparison/final_results/
+/results/policy_comparison/validation/
+/results/policy_comparison/validation_checkpoints/
+# Paralel deney loglari
+/worker1_results/

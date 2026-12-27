@@ -1,0 +1,16 @@
+{
+    "selected_model": "ARIMA",
+    "selection_period": "validation",
+    "selection_metric": "MAE",
+    "validation_MAE": 7.22365694248901,
+    "validation_RMSE": 13.202228957542635,
+    "validation_MASE": 0.7517391477003933,
+    "forecast_horizon": 14,
+    "model_parameters": {
+        "order": [
+            0,
+            1,
+            1
+        ]
+    }
+}

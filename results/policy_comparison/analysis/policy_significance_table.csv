@@ -1,0 +1,6 @@
+metric,S1,S2,S3,S4
+total_cost,Simple Reorder,Simple Reorder,Simple Reorder,Simple Reorder
+service_level_pct,Simple Reorder,Simple Reorder,Simple Reorder,Simple Reorder
+unmet_demand,Simple Reorder,Simple Reorder,Simple Reorder,Simple Reorder
+expired_quantity,ALL_DIFFERENCES_ZERO,ALL_DIFFERENCES_ZERO,ALL_DIFFERENCES_ZERO,MIP
+expiry_loss_cost,ALL_DIFFERENCES_ZERO,ALL_DIFFERENCES_ZERO,ALL_DIFFERENCES_ZERO,MIP
