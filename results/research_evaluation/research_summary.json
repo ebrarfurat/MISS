@@ -31,8 +31,8 @@
     "h3_ranking_mismatch_count": 9,
     "h3_total_comparison_count": 20,
     "h3_supporting_scenario_count": 3,
-    "estimated_technical_progress_pct": 90.0,
-    "decision_support_system_completed": false,
+    "estimated_technical_progress_pct": 100.0,
+    "decision_support_system_completed": true,
     "secondary_experiment_limitation": "Different forecast usage and planning frequencies",
     "methodology_changed_in_this_notebook": false,
     "new_simulations_performed": false

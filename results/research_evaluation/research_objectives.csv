@@ -3,4 +3,4 @@ G1,Kontrollü Deney Ortamının Kurulması,COMPLETED,"20 SKU, üç yıllık sent
 G2,Talep Tahmin Modülünün Geliştirilmesi,COMPLETED_WITH_CONDITIONAL_SCOPE,"SMA, ARIMA ve XGBoost modelleri, rolling-origin doğrulama, MAE, RMSE ve MASE değerlendirmeleri. LSTM koşullu olarak kapsam dışında."
 G3,Miat Duyarlı Stok Optimizasyonu ve FEFO Simülasyonu,COMPLETED_WITH_LIMITATIONS,"MIP modeli, FEFO simülatörü, minimum stok cezası, miat gruplaması ve haftalık yeniden planlama."
 G4,Tahmin ve Stok Performanslarının Karşılaştırılması,COMPLETED_WITH_LIMITATIONS,"İki temel deney, 9600 nihai simülasyon, istatistiksel analizler ve performans karşılaştırmaları. İkinci deneyin metodolojik sınırlılıkları belgelenmiştir."
-G5,Çalışan Bir Karar Destek Sistemi Prototipi,PENDING,ASP.NET Core Web API ve React geliştirme çalışmaları İP6 kapsamında yürütülecektir.
+G5,Çalışan Bir Karar Destek Sistemi Prototipi,COMPLETED,"MİSS karar destek sistemi prototipi Python, ASP.NET Core Web API, React ve SQLite kullanılarak geliştirilmiş, işlevsel ve entegrasyon testleri tamamlanmıştır."
