@@ -1,372 +1,218 @@
+# MİSS — Miatlı İlaç Stok Sistemi
 
-# İlaç Talep Tahmini ve Son Kullanma Tarihi Duyarlı Stok Optimizasyonu
+**İlaç Talep Tahmini ve Son Kullanma Tarihi Duyarlı Stok Optimizasyonu**
 
-## MİSS — Miatlı İlaç Stok Sistemi
+Akademik araştırma ve karar destek sistemi prototipi
 
-**TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projesi**
+![Python](https://img.shields.io/badge/Python-3.10-3776AB)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-10-512BD4)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57)
+![OR-Tools](https://img.shields.io/badge/OR--Tools-SCIP-4285F4)
+
+## Proje Hakkında
+
+MİSS, farklı ilaç talep tahmin yöntemlerinin miat duyarlı stok optimizasyonu üzerindeki etkilerini araştıran ve geliştirilen yöntemleri yerel bir karar destek uygulamasında bir araya getiren akademik bir çalışmadır.
+
+Araştırmada belirsiz talep, değişken tedarik süreleri, son kullanma tarihi kaynaklı kayıplar, yetersiz stok ve fazla stok maliyetleri ele alınmıştır. Tahmin modelleri ve stok politikaları; toplam maliyet, hizmet seviyesi, karşılanamayan talep ve miat kaybı açısından karşılaştırılmıştır.
+
+MİSS, sentetik ilaç talep verileriyle geliştirilen,
+araştırma ve karar destek amaçlı bir yazılım prototipidir.
 
 ## Proje Ekibi
 
 - Ebrar Furat
 - Esra Sancaklı
 
-## 1. Projenin Amacı
+## Bilimsel Metodoloji
 
-Bu projenin amacı, farklı ilaç talep tahmin yöntemlerinin son kullanma tarihi duyarlı stok optimizasyonu üzerindeki etkilerini araştırmaktır.
+### Veri Seti ve Deney Tasarımı
 
-Talep tahmini, stok optimizasyonu ve envanter simülasyonu yöntemleri bir araya getirilerek ilaç stoklarının maliyet, hizmet seviyesi, karşılanamayan talep ve miat kaynaklı kayıplar açısından değerlendirilmesi hedeflenmiştir.
-
-Bilimsel araştırmanın yanı sıra geliştirilen yöntemlerin kullanıcılar tarafından uygulanabilmesini sağlayan MİSS isimli bir karar destek uygulaması geliştirilmiştir.
-
-## 2. Araştırma Problemi
-
-İlaç stoklarının yönetiminde aşağıdaki problemler ele alınmaktadır:
-
-- Belirsiz ve değişken ilaç talebi
-- Son kullanma tarihi kaynaklı ürün kayıpları
-- Yetersiz stok nedeniyle karşılanamayan talep
-- Fazla stok bulundurmaktan kaynaklanan maliyetler
-- Tedarik sürelerindeki değişiklikler
-- Uygun sipariş miktarı ve zamanının belirlenmesi
-
-Proje kapsamında talep tahmin performansının stok yönetimi üzerindeki etkileri karşılaştırmalı olarak incelenmektedir.
-
-## 3. Bilimsel Metodoloji
-
-### 3.1. Veri Seti
-
-Araştırmada gerçek hasta veya eczane kayıtları yerine Gamma-Poisson yaklaşımıyla oluşturulan sentetik ilaç talep verileri kullanılmıştır.
-
-Deney tasarımının temel özellikleri:
+Gerçek hasta veya eczane kayıtları yerine Gamma–Poisson yaklaşımıyla oluşturulan sentetik günlük ilaç talep verileri kullanılmıştır.
 
 | Parametre | Değer |
 |---|---|
 | Ürün sayısı | 20 |
+| Talep profili | Düzenli, mevsimsel, dalgalı, aralıklı |
 | Deney senaryosu | 4 |
-| Tekrar sayısı | 30 |
+| Bağımsız tekrar sayısı | 30 |
 | Temel tahmin ufku | 14 gün |
 | Veri sıklığı | Günlük |
 | Veri dönemi | 2023–2025 |
-| Simülasyon dönemi | 2025 |
+| Nihai simülasyon dönemi | 2025 |
 
-Veri seti farklı talep profillerine, maliyet yapılarına, tedarik sürelerine, raf ömürlerine ve kritik stok seviyelerine sahip ürünleri kapsamaktadır.
+Ürünler farklı talep, tedarik süresi, raf ömrü, maliyet, kritiklik ve minimum stok parametrelerine sahiptir. Tekrarlanabilirlik için sabit rastgele tohumlar kullanılmıştır.
 
-### 3.2. Veri Ayrımı
+Eğitim, doğrulama ve bağımsız test dönemleri kronolojik olarak ayrılmış; test verileri model ve politika parametrelerinin seçiminde kullanılmamıştır.
 
-Zamansal veri sızıntısını önlemek amacıyla eğitim, doğrulama ve test dönemleri kronolojik olarak ayrılmıştır.
+### Talep Tahmini
 
-| Veri bölümü | Başlangıç | Bitiş |
-|---|---|---|
-| Eğitim | 01.01.2023 | 30.06.2024 |
-| Doğrulama | 01.07.2024 | 31.12.2024 |
-| Test | 01.01.2025 | 31.12.2025 |
+SMA (Simple Moving Average), ARIMA ve XGBoost tahmin modelleri karşılaştırılmıştır.
 
-### 3.3. Talep Tahmin Yöntemleri
+Modeller genişleyen pencere ve rolling-origin yaklaşımıyla değerlendirilmiştir. Temel tahmin ufku 14 gün, ilerleme adımı 7 gündür.
 
-Nihai deneylerde aşağıdaki yöntemler kullanılmıştır:
+Tahmin performansı MAE, RMSE ve MASE metrikleriyle ölçülmüştür.
 
-- SMA — Simple Moving Average
-- ARIMA — AutoRegressive Integrated Moving Average
-- XGBoost — Extreme Gradient Boosting
+### Stok Yönetimi ve Optimizasyon
 
-Talep tahmin performansı aşağıdaki ölçütlerle değerlendirilmiştir:
+Lot bazlı stok simülasyonunda FEFO (First Expire, First Out) yaklaşımı kullanılmıştır. Son kullanma tarihi en yakın kullanılabilir lot, tüketimde önceliklidir.
 
-- MAE — Mean Absolute Error
-- RMSE — Root Mean Squared Error
-- MASE — Mean Absolute Scaled Error
+İki stok politikası karşılaştırılmıştır:
 
-LSTM başlangıçta alternatif bir yöntem olarak değerlendirilmiş ancak nihai deney kapsamına dahil edilmemiştir.
+| Politika | Açıklama |
+|---|---|
+| Simple Reorder | Doğrulama döneminde belirlenen parametrelerle çalışan, günlük stok durumuna göre sipariş kararı veren referans politika. |
+| Weekly MIP | Karma Tamsayılı Programlama ile günlük sipariş miktarlarını planlayan ve her yedi günde bir yeniden çözülen miat duyarlı optimizasyon politikası. |
 
-### 3.4. Stok Yönetimi
+MIP modeli Google OR-Tools ve SCIP çözücüsüyle geliştirilmiştir. Satın alma, sipariş, stok tutma, karşılanamayan talep, minimum stok eksikliği ve imha maliyetleri dikkate alınmıştır.
 
-Stok simülasyonunda FEFO (First Expired, First Out) yaklaşımı uygulanmıştır.
+Hesaplama yükünü azaltmak için günlük MIP modelinden haftalık yuvarlanan planlamaya geçilmiştir. Günlük talep, teslimat, stok ve miat kontrolleri ile lot bazlı FEFO simülasyonu korunmuştur.
 
-Bu yaklaşımda son kullanma tarihi en yakın olan kullanılabilir ürün lotlarına tüketim önceliği verilmektedir.
+### Deney Senaryoları
 
-Ürünler lot bazında takip edilerek aşağıdaki bilgiler değerlendirilmektedir:
-
-- Stok miktarı
-- Stok giriş tarihi
-- Son kullanma tarihi
-- Günlük talep
-- Karşılanan talep
-- Karşılanamayan talep
-- Miadı dolan ürün miktarı
-- Bekleyen siparişler
-- Minimum stok seviyesi
-
-### 3.5. Stok Politikaları
-
-İki farklı stok politikası karşılaştırılmıştır.
-
-#### Standart Stok Politikası — Simple Reorder
-
-Belirlenen sipariş kurallarına ve stok parametrelerine göre sipariş kararları oluşturan karşılaştırma politikasıdır.
-
-#### Optimize Edilmiş Stok Politikası — Weekly MIP
-
-Karma Tamsayılı Programlama (Mixed Integer Programming) kullanılarak sipariş miktarlarının belirlenmesini sağlayan optimizasyon politikasıdır.
-
-Google OR-Tools ve SCIP çözücüsü kullanılmıştır.
-
-Optimizasyon kapsamında satın alma, sipariş, stok bulundurma, karşılanamayan talep, minimum stok eksikliği ve miat kaynaklı maliyetler değerlendirilmektedir.
-
-Planlama kararları haftalık olarak güncellenmektedir.
-
-## 4. Deney Senaryoları
-
-| Senaryo | Açıklama |
+| Senaryo | Operasyonel koşul |
 |---|---|
 | S1 | Normal koşullar |
-| S2 | Yüksek talep |
-| S3 | Tedarik gecikmesi |
+| S2 | Ani talep artışı |
+| S3 | Uzun tedarik süresi |
 | S4 | Kısa raf ömrü |
 
-Farklı çalışma koşullarında tahmin yöntemlerinin ve stok politikalarının performansları değerlendirilmiştir.
+## Deneysel Sonuçlar
 
-## 5. Bilimsel Deney Sonuçları
+| Gösterge | Sonuç |
+|---|---:|
+| MIP stok simülasyonu | 7.200 |
+| Simple Reorder stok simülasyonu | 2.400 |
+| Toplam stok simülasyonu | 9.600 |
+| Günlük simülasyon kaydı | 3.504.000 |
+| MIP planlama işlemi | 381.600 |
 
-Araştırma kapsamında:
 
-- 7.200 MIP simülasyonu
-- 2.400 standart stok politikası simülasyonu
-- Toplam 9.600 stok simülasyonu
-- 3.504.000 günlük simülasyon kaydı
-- 381.600 MIP planlama işlemi
+### Talep Tahmin Performansı
 
-gerçekleştirilmiştir.
-
-### 5.1. Talep Tahmin Performansı
-
-Doğrulama veri setinde elde edilen sonuçlar:
+Doğrulama dönemindeki sonuçlar:
 
 | Model | MAE | RMSE | MASE |
 |---|---:|---:|---:|
 | SMA | 7.2888 | 13.4132 | 0.7594 |
-| ARIMA | 7.2237 | 13.2022 | 0.7517 |
+| ARIMA | **7.2237** | **13.2022** | **0.7517** |
 | XGBoost | 7.3618 | 13.6325 | 0.7657 |
 
-ARIMA, doğrulama döneminde üç değerlendirme ölçütünde de en düşük hata değerlerini elde etmiştir.
+ARIMA, doğrulama döneminde üç hata metriğinde de en düşük değerleri elde etmiştir. Bu nedenle ikinci deneydeki stok politikası karşılaştırmasının ortak tahmin temeli olarak seçilmiştir.
 
-Test senaryolarında ARIMA genel olarak güçlü tahmin performansı gösterirken yüksek talep senaryosunda XGBoost, MAE ve MASE açısından daha başarılı sonuçlar vermiştir.
+Bağımsız test döneminde yüksek talep senaryosunda XGBoost, MAE ve MASE açısından diğer modellerden daha düşük hata değerleri sağlamıştır.
 
-### 5.2. Optimizasyon Performansı
+### Optimizasyon Performansı
 
-| Çözücü durumu | Planlama sayısı | Oran |
-|---|---:|---:|
-| Optimal | 380.295 | %99,658 |
-| Feasible | 1.305 | %0,342 |
-| Toplam | 381.600 | %100 |
+381.600 MIP planlama işleminin %99,658’i optimal, kalan %0,342’si uygulanabilir (feasible) çözümle tamamlanmıştır. Ortalama optimalite boşluğu yaklaşık %0,0149’dur.
 
-Ortalama optimalite boşluğu yaklaşık %0,0149 olarak hesaplanmıştır.
+### Öne Çıkan Bulgular
 
-### 5.3. Stok Politikalarının Karşılaştırılması
+- Ortak Weekly MIP–FEFO yaklaşımı altında XGBoost, dört senaryoda da ortalama toplam maliyet ve hizmet seviyesi bakımından en iyi sonuçları sağlamıştır.
+- ARIMA temelindeki politika karşılaştırmasında Simple Reorder, dört senaryoda da ortalama toplam maliyet ve hizmet seviyesi açısından Weekly MIP'ten daha iyi sonuç vermiştir.
+- Kısa raf ömrü senaryosunda (S4), ARIMA temelli politika karşılaştırmasında Weekly MIP toplam miat kaybını 30 tekrar boyunca 98 birimden 4 birime düşürmüştür (**%95,92 azalma**).
+- Daha düşük tahmin hatası her zaman daha düşük stok maliyeti anlamına gelmemektedir.
 
-Deney sonuçları, daha düşük tahmin hatasının her zaman daha düşük stok maliyeti anlamına gelmediğini göstermiştir.
+Sonuçlar, belirli bir politikanın bütün performans ölçütlerinde üstün kabul edilemeyeceğini göstermektedir. Politikaların farklı karar sıklıkları ve tahmin bilgisini farklı biçimde kullanmaları karşılaştırmanın yorumlanmasında dikkate alınmalıdır.
 
-ARIMA tabanlı stok politikası karşılaştırmalarında standart stok politikası toplam maliyet ve hizmet seviyesi açısından avantaj sağlamıştır.
+İstatistiksel karşılaştırmalarda Wilcoxon işaretli sıralar testi ve Holm çoklu karşılaştırma düzeltmesi kullanılmıştır.
 
-Bununla birlikte kısa raf ömrü senaryosunda MIP yaklaşımı, miadı dolan ürün miktarını standart stok politikasına kıyasla yaklaşık %95,92 oranında azaltmıştır.
+## MİSS Uygulaması
 
-Sonuçlar, stok politikalarının yalnızca toplam maliyet üzerinden değil, hizmet seviyesi ve miat kaynaklı kayıplar gibi farklı performans ölçütleriyle birlikte değerlendirilmesi gerektiğini göstermektedir.
+MİSS, araştırma yöntemlerinin kullanıcı arayüzü üzerinden çalıştırılabildiği yerel bir karar destek prototipidir. Bilimsel deneylerde üç tahmin modeli kullanılmış; uygulamada talep tahmini için ARIMA, stok planlama için Simple Reorder ve Weekly MIP kullanılmıştır.
 
-### 5.4. İstatistiksel Değerlendirme
+| Panel | İşlevler |
+|---|---|
+| Genel Bakış | Sistem durumu, ürün ve planlama sayıları, son analizler |
+| Ürünler | Ürün oluşturma, düzenleme, arama, filtreleme ve aktif listeden kaldırma |
+| Stok Yönetimi | Senaryo bazlı başlangıç stoku, lot yönetimi, miat takibi ve FEFO sıralaması |
+| Stok Planlama | Ürün, senaryo, simülasyon süresi ve tekrar seçimi; tahmin ve stok politikası karşılaştırması |
+| Raporlar | Geçmiş analizler, talep tahmini, stok hareketleri, sipariş, maliyet, hizmet seviyesi ve miat kaybı grafikleri |
 
-Deney sonuçlarının değerlendirilmesinde Wilcoxon işaretli sıralar testi ve Holm çoklu karşılaştırma düzeltmesi kullanılmıştır.
+Referans ürünlerin değiştirilmesi ve silinmesi engellenmiştir. Kullanıcı ürünlerinde Soft Delete uygulanır; geçmiş raporlar korunur. Planlama sonuçları SQLite veritabanında saklanır.
 
-Hipotezler, tanımlanan değerlendirme ölçütleri ve deneysel sonuçlar doğrultusunda incelenmiştir.
+## Sistem Mimarisi
 
-## 6. MİSS — Miatlı İlaç Stok Sistemi
-
-MİSS, araştırma kapsamında geliştirilen talep tahmini, stok optimizasyonu ve simülasyon yöntemlerini kullanıcı dostu bir arayüz üzerinden çalıştırmayı sağlayan yerel bir karar destek uygulamasıdır.
-
-Uygulama beş temel panelden oluşmaktadır.
-
-### 6.1. Genel Bakış
-
-- Sistem durumunun görüntülenmesi
-- Toplam ürün sayısı
-- Örnek ve kullanıcı ürünlerinin takibi
-- Tamamlanan planlama sayısı
-- Son planlama sonuçlarının görüntülenmesi
-
-### 6.2. Ürünler
-
-- Yeni ürün oluşturma
-- Ürün parametrelerini düzenleme
-- Ürün arama ve filtreleme
-- Kullanıcı ürünlerini aktif listeden kaldırma
-- Örnek ürünlerin görüntülenmesi
-
-Bilimsel deneylerin tekrar kullanılabilirliğini korumak amacıyla örnek ürünlerin değiştirilmesine veya silinmesine izin verilmemektedir.
-
-Kullanıcı ürünlerinde Soft Delete yaklaşımı uygulanmaktadır. Böylece aktif ürün listesinden kaldırılan ürünlerin geçmiş planlama kayıtları korunmaktadır.
-
-### 6.3. Stok Yönetimi
-
-- Senaryo bazlı başlangıç stoku tanımlama
-- Lot ekleme, düzenleme ve silme
-- Son kullanma tarihi takibi
-- Toplam stok miktarının görüntülenmesi
-- Yakın miatlı stokların görüntülenmesi
-- FEFO sıralamasının görüntülenmesi
-
-### 6.4. Stok Planlama
-
-- Ürün seçimi
-- Deney senaryosu seçimi
-- Simülasyon süresinin belirlenmesi
-- Tekrar numarasının belirlenmesi
-- Talep tahmini
-- Stok optimizasyonu
-- Envanter simülasyonu
-- Stok politikalarının karşılaştırılması
-
-### 6.5. Raporlar
-
-- Geçmiş planlama kayıtlarının görüntülenmesi
-- Talep tahmin grafikleri
-- Günlük stok hareketleri
-- Sipariş miktarları
-- Maliyet karşılaştırmaları
-- Hizmet seviyesi karşılaştırmaları
-- Miat kaynaklı kayıplar
-- Optimizasyon performansı
-
-Planlama sonuçları SQLite veritabanında kalıcı olarak saklanmaktadır.
-
-## 7. Sistem Mimarisi
-
-Uygulama katmanlı ve modüler bir mimariye sahiptir.
-
-```text
-Windows Masaüstü Kısayolu
-           |
-           v
-  MİSS Otomatik Başlatıcı
-           |
-           v
-    ASP.NET Core Web API
-       /           \
-      v             v
-React Arayüzü    Python Analiz Modülü
-                     |
-                     v
-              Talep Tahmini
-              MIP Optimizasyonu
-              FEFO Simülasyonu
-
-    ASP.NET Core Web API
-           |
-           v
-     Entity Framework Core
-           |
-           v
-      SQLite Veritabanı
+```mermaid
+flowchart TD
+    A["Windows masaüstü kısayolu"] --> B["PowerShell başlatıcı"]
+    B --> C["ASP.NET Core Web API"]
+    D["React kullanıcı arayüzü"] <-->|HTTP / JSON| C
+    C <-->|JSON / stdin-stdout| E["Python analiz motoru"]
+    C --> F["Entity Framework Core"]
+    F --> G[("SQLite")]
+    E --> H["ARIMA talep tahmini"]
+    E --> I["Simple Reorder / Weekly MIP"]
+    E --> J["FEFO stok simülasyonu"]
 ```
 
-### Frontend
+React uygulamasının production çıktısı ASP.NET Core üzerinden sunulur. Çalışma sırasında ayrı bir Vite geliştirme sunucusu gerekmez.
 
-React ile geliştirilen kullanıcı arayüzü ürün yönetimi, stok yönetimi, planlama ve raporlama işlemlerini gerçekleştirmektedir.
+## Kullanılan Teknolojiler
 
-### Backend
-
-ASP.NET Core Web API, kullanıcı isteklerini işleyerek veri doğrulama, iş kuralları, veritabanı işlemleri ve Python entegrasyonunu yönetmektedir.
-
-### Analiz Katmanı
-
-Python analiz modülü sentetik veri üretimi, talep tahmini, stok optimizasyonu ve simülasyon işlemlerini gerçekleştirmektedir.
-
-ASP.NET Core ile Python arasındaki veri aktarımı JSON formatında sağlanmaktadır.
-
-### Veritabanı
-
-SQLite ve Entity Framework Core kullanılarak ürünler, stok lotları, senaryolar ve analiz sonuçları saklanmaktadır.
-
-### Dağıtım
-
-React uygulamasının production çıktısı ASP.NET Core üzerinden sunulmaktadır.
-
-Uygulamanın çalıştırılması için ayrı bir Vite geliştirme sunucusu gerekmemektedir.
-
-## 8. Kullanılan Teknolojiler
-
-| Teknoloji | Kullanım amacı |
+| Katman | Teknolojiler |
 |---|---|
-| Python 3.10 | Veri analizi ve bilimsel hesaplamalar |
-| NumPy | Sayısal işlemler |
-| Pandas | Veri işleme |
-| Statsmodels | ARIMA tahmin modeli |
-| XGBoost | Makine öğrenmesi |
-| Google OR-Tools | MIP optimizasyonu |
-| SCIP | Optimizasyon çözücüsü |
-| SciPy | İstatistiksel analiz |
-| ASP.NET Core 10 | Backend ve Web API |
-| Entity Framework Core 10 | Veritabanı erişimi |
-| SQLite | Kalıcı veri saklama |
-| React | Kullanıcı arayüzü |
-| Vite | Frontend geliştirme ve derleme |
-| Recharts | Veri görselleştirme |
-| PowerShell | Otomatik başlatma ve masaüstü entegrasyonu |
-| Git | Sürüm kontrolü |
+| Bilimsel hesaplama | Python 3.10, NumPy, Pandas |
+| Tahmin modelleri | Statsmodels, XGBoost |
+| Optimizasyon | Google OR-Tools, SCIP |
+| İstatistiksel analiz | SciPy |
+| Backend | ASP.NET Core 10 |
+| Veri erişimi | Entity Framework Core 10, SQLite |
+| Frontend | React, Vite, Recharts |
+| Yerel başlatma | PowerShell |
 
-## 9. Proje Klasör Yapısı
+## Depo Yapısı
 
 ```text
-Tubitak/
-|
-|-- configs/
-|-- data/
-|-- docs/
-|-- experiments/
-|-- notebooks/
-|-- results/
-|-- scripts/
-|-- src/
-|   |-- analytics/
-|   |-- backend/
-|   |   |-- Tubitak.Api/
-|   |-- frontend/
-|-- tests/
-|
-|-- .gitignore
-|-- requirements.txt
-|-- README.md
-|-- Start-MISS.ps1
-|-- Create-MISS-Shortcut.ps1
+MISS/
+├── configs/
+├── data/
+├── notebooks/
+├── results/
+├── scripts/
+├── src/
+│   ├── analytics/
+│   ├── backend/
+│   │   └── Tubitak.Api/
+│   └── frontend/
+├── tests/
+├── .gitignore
+├── dotnet-tools.json
+├── requirements.txt
+├── Create-MISS-Shortcut.ps1
+├── Start-MISS.ps1
+└── README.md
 ```
 
-| Klasör | Açıklama |
+### Araştırma Notebook'ları
+
+Notebook'lar araştırma iş akışının sırasına göre numaralandırılmıştır.
+
+| Notebook | İçerik |
 |---|---|
-| configs | Deney ve sistem yapılandırmaları |
-| data | Araştırmada kullanılan veri dosyaları |
-| docs | Proje dokümantasyonu |
-| experiments | Bilimsel deney çalışmaları |
-| notebooks | Araştırma ve analiz notebook dosyaları |
-| results | Bilimsel deney sonuçları |
-| scripts | Yardımcı çalıştırma betikleri |
-| src/analytics | Python analiz modülü |
-| src/backend | ASP.NET Core backend |
-| src/frontend | React kullanıcı arayüzü |
-| tests | Yazılım testleri |
+| [01 — SKU Parameters](notebooks/01_sku_parameters.ipynb) | Sentetik ürün parametrelerinin oluşturulması |
+| [02 — Demand Generation](notebooks/02_generate_demand.ipynb) | Talep serileri, deney senaryoları ve tedarik süreleri |
+| [03 — Demand Forecasting](notebooks/03_demand_forecasting.ipynb) | Tahmin modelleri ve bağımsız test değerlendirmesi |
+| [04 — FEFO Validation](notebooks/04_fefo_validation.ipynb) | FEFO tüketim mekanizmasının doğrulanması |
+| [05 — Inventory Simulation](notebooks/05_inventory_simulation.ipynb) | MIP optimizasyonu, kalibrasyon ve simülasyon |
+| [06 — Final Results](notebooks/06_final_results.ipynb) | Nihai MIP deney sonuçlarının birleştirilmesi |
+| [07 — Experimental Analysis](notebooks/07_experimental_analysis.ipynb) | Tahmin modellerinin stok performansına etkisi |
+| [08 — Policy Comparison](notebooks/08_policy_comparison.ipynb) | Stok politikalarının karşılaştırılması |
+| [09 — Research Evaluation](notebooks/09_research_evaluation.ipynb) | Araştırma hedeflerinin ve hipotezlerin değerlendirilmesi |
 
-## 10. Sistem Gereksinimleri
+Büyük simülasyon çıktıları ve yerel çalışma dosyaları Git deposuna dahil edilmemektedir. Bu nedenle araştırma notebook'larının tamamının temiz bir klondan doğrudan çalıştırılabilmesi, gerekli deney çıktılarının yeniden üretilmesine veya temin edilmesine bağlıdır.
 
-- Windows işletim sistemi
-- Python 3.10
-- .NET 10 SDK
-- Node.js ve npm
-- Google Chrome (önerilen)
+## Kurulum ve Çalıştırma
 
-Uygulama yerel olarak çalışmaktadır. Çalışma zamanında herhangi bir ücretli servis veya bulut hizmetine ihtiyaç duymamaktadır.
+**Gereksinimler:** Windows, Python 3.10, .NET 10 SDK, Node.js ve npm. Google Chrome önerilir. İlk bağımlılık kurulumu internet bağlantısı gerektirebilir.
 
-Bağımlılıkların ilk kurulumu için internet bağlantısı gerekebilir.
+Aşağıdaki komutlar Windows CMD üzerinden proje ana dizininde çalıştırılır.
 
-## 11. Kurulum
+> **Not:** Kurulum adımları Windows geliştirme ortamını
+> temel almaktadır. Temiz bir ortamda kurulum henüz
+> doğrulanmamıştır.
 
-Aşağıdaki komutlar Windows CMD üzerinden proje ana dizininde çalıştırılmalıdır.
-
-### 11.1. Python Ortamının Hazırlanması
+### 1. Python ortamı
 
 ```cmd
 python -m venv .venv
@@ -374,15 +220,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 11.2. Backend Bağımlılıklarının Kurulması
+### 2. Backend
 
 ```cmd
 dotnet restore src\backend\Tubitak.Api\Tubitak.Api.csproj
 ```
 
-### 11.3. Veritabanı Migration İşlemleri
+### 3. Veritabanı
 
-EF Core komut satırı aracı kurulu değilse:
+EF Core komut satırı aracı kurulu değilse, uyumlu sürüm kurulmalıdır. Mevcut geliştirme ortamında kullanılan komut:
 
 ```cmd
 dotnet tool install --global dotnet-ef --version 10.0.16
@@ -394,140 +240,38 @@ Veritabanı şemasını oluşturmak veya güncellemek için:
 dotnet ef database update --project src\backend\Tubitak.Api\Tubitak.Api.csproj
 ```
 
-Örnek ürünler ve araştırma verileri için proje kapsamında hazırlanan veri dosyaları ve mevcut veritabanı kullanılmalıdır.
+Yerel SQLite veritabanı Git deposuna dahil edilmez. Migration işlemi şemayı oluşturur; örnek ürünlerin ve referans verilerin hazırlanması ayrıca gerekli olabilir. Mevcut veritabanında değişiklik yapılmadan önce yedek alınmalıdır.
 
-Mevcut veritabanı üzerinde değişiklik yapılmadan önce yedek alınması önerilir.
-
-### 11.4. Frontend Bağımlılıklarının Kurulması
+### 4. Frontend
 
 ```cmd
 cd src\frontend
 npm ci
 npm run build
 cd ..\..
-```
-
-Frontend çıktısının backend içerisine aktarılması:
-
-```cmd
 xcopy src\frontend\dist\* src\backend\Tubitak.Api\wwwroot\ /E /I /Y
 ```
 
-## 12. Uygulamanın Çalıştırılması
-
-### 12.1. Masaüstü Kısayolu Oluşturma
-
-Proje ana dizininde aşağıdaki komut bir kez çalıştırılır:
-
-```cmd
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Create-MISS-Shortcut.ps1"
-```
-
-Windows masaüstünde MİSS isimli bir kısayol oluşturulur.
-
-### 12.2. Masaüstünden Çalıştırma
-
-Masaüstündeki MİSS simgesine çift tıklanması yeterlidir.
-
-Otomatik başlatıcı:
-
-1. Backend'in çalışıp çalışmadığını kontrol eder.
-2. Gerekiyorsa ASP.NET Core sunucusunu başlatır.
-3. Sağlık kontrolünün başarılı olmasını bekler.
-4. Kullanıcı arayüzünü açar.
-
-Chrome kuruluysa uygulama adres çubuğu ve tarayıcı sekmeleri olmadan bağımsız pencere görünümünde açılır.
-
-VS Code veya ayrı bir Vite sunucusu çalıştırılması gerekmez.
-
-Uygulama penceresi kapatıldığında backend çalışmaya devam eder.
-
-Proje klasörünün konumu değiştirilirse masaüstü kısayolu yeniden oluşturulmalıdır.
-
-### 12.3. Manuel Çalıştırma
+### 5. Manuel çalıştırma
 
 ```cmd
 dotnet run --project src\backend\Tubitak.Api\Tubitak.Api.csproj --no-launch-profile --urls http://localhost:5080
 ```
 
-Uygulama adresi:
+Uygulama: [http://localhost:5080/](http://localhost:5080/)
 
-http://localhost:5080/
+### 6. Masaüstü kısayolu (isteğe bağlı)
 
-Backend sağlık kontrolü:
+Kurulum tamamlandıktan sonra proje ana dizininde:
 
-http://localhost:5080/api/analysis/health
-
-### 12.4. Başlatma Hataları
-
-Otomatik başlatma sırasında oluşturulan kayıt dosyaları:
-
-```text
-.miss/backend.log
-.miss/backend-error.log
+```cmd
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Create-MISS-Shortcut.ps1"
 ```
 
-## 13. Kullanım Senaryosu
+Oluşturulan MİSS kısayolu backend’i gerektiğinde başlatır ve arayüzü açar. VS Code veya ayrı bir Vite sunucusu gerekmez. Uygulama penceresi kapatıldığında backend çalışmaya devam edebilir.
 
-1. MİSS uygulamasını aç.
-2. Ürünler panelinden mevcut bir ürünü seç veya yeni ürün oluştur.
-3. Stok Yönetimi panelinden başlangıç stok lotlarını tanımla.
-4. Stok Planlama panelinden ürün ve senaryo seç.
-5. Simülasyon süresini ve tekrar numarasını belirle.
-6. Planlama işlemini başlat.
-7. Standart ve optimize edilmiş stok politikalarının sonuçlarını karşılaştır.
-8. Raporlar panelinden geçmiş analizlere eriş.
+## Test ve Veri Bütünlüğü
 
-## 14. Veri Bütünlüğü
+Ürün ve lot işlemleri, stok ve talep dengesi, Python–ASP.NET Core entegrasyonu, referans veri koruması, geçmiş raporların saklanması ve yerel başlatma işlemleri geliştirme ortamında kontrol edilmiştir. Kullanıcı girdileri doğrulanır; negatif stok, geçersiz tarihler ve tekrarlanan lot kimlikleri denetlenir.
 
-Uygulamada veri bütünlüğünü korumak amacıyla:
 
-- Kullanıcı girdileri doğrulanmaktadır.
-- Negatif stok miktarları engellenmektedir.
-- Tekrarlanan lot kimlikleri kontrol edilmektedir.
-- Geçersiz tarih aralıkları engellenmektedir.
-- Veritabanı ilişkileri yabancı anahtarlar ile korunmaktadır.
-- Referans ürünlerin değiştirilmesi engellenmektedir.
-- Soft Delete ile geçmiş analiz kayıtları korunmaktadır.
-- Analiz sonuçları kalıcı olarak saklanmaktadır.
-- Eş zamanlı Python analizlerinin çalışması sınırlandırılmaktadır.
-
-## 15. Test ve Doğrulama
-
-Geliştirme sürecinde aşağıdaki işlemler kontrol edilmiştir:
-
-- Ürün oluşturma, listeleme, düzenleme ve silme
-- Stok lotu oluşturma, düzenleme ve silme
-- Referans veri koruması
-- Python ve ASP.NET Core entegrasyonu
-- Talep tahmini ve stok optimizasyonu
-- Analiz sonuçlarının veritabanına kaydedilmesi
-- Geçmiş raporların görüntülenmesi
-- Stok ve talep dengesi hesaplamaları
-- Soft Delete sonrası raporların korunması
-- Frontend production derlemesi
-- Backend ve frontend entegrasyonu
-- Otomatik uygulama başlatma
-- Windows masaüstü kısayolu
-
-## 16. Sınırlılıklar
-
-- Bilimsel deneylerde sentetik talep verileri kullanılmıştır.
-- Gerçek eczane veya hastane verileriyle saha doğrulaması gerçekleştirilmemiştir.
-- Bilimsel deneylerde kullanılan simülasyon dönemi 2025 yılıdır.
-- Standart stok politikası ve MIP farklı karar mekanizmalarına ve planlama yapılarına sahiptir.
-- MIP yaklaşımının bütün senaryolarda maliyet ve hizmet seviyesi üstünlüğü bulunmamaktadır.
-- LSTM nihai deney kapsamına dahil edilmemiştir.
-- Kullanıcı tarafından oluşturulan ürünler için yapılan analizler, kontrollü bilimsel deneylerden ayrı değerlendirilmelidir.
-- Uygulama yerel ve tek kullanıcılı çalışma amacıyla geliştirilmiştir.
-- Otomatik başlatıcı bağımsız bir Windows kurulum paketi değildir ve mevcut proje ortamına ihtiyaç duymaktadır.
-
-MİSS, gerçek ilaç tedarik kararlarının doğrudan uygulanması için doğrulanmış bir ticari stok yönetim sistemi değil, araştırma ve karar destek amaçlı bir yazılım prototipidir.
-
-## 17. Sonuç
-
-Bu proje kapsamında ilaç talep tahmini, miat duyarlı stok optimizasyonu ve FEFO envanter simülasyonu bütünleşik olarak ele alınmıştır.
-
-Farklı tahmin yöntemleri ve stok politikaları kontrollü deney koşullarında karşılaştırılmış, sonuçlar istatistiksel yöntemlerle değerlendirilmiştir.
-
-Araştırmada geliştirilen yöntemler MİSS uygulaması aracılığıyla kullanıcıların ürün ve stok parametrelerini tanımlayabildiği, planlama işlemlerini gerçekleştirebildiği ve sonuçları karşılaştırmalı olarak inceleyebildiği bir karar destek sistemine dönüştürülmüştür.
