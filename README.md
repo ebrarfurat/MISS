@@ -16,8 +16,7 @@ MİSS, farklı ilaç talep tahmin yöntemlerinin miat duyarlı stok optimizasyon
 
 Araştırmada belirsiz talep, değişken tedarik süreleri, son kullanma tarihi kaynaklı kayıplar, yetersiz stok ve fazla stok maliyetleri ele alınmıştır. Tahmin modelleri ve stok politikaları; toplam maliyet, hizmet seviyesi, karşılanamayan talep ve miat kaybı açısından karşılaştırılmıştır.
 
-MİSS, sentetik ilaç talep verileriyle geliştirilen,
-araştırma ve karar destek amaçlı bir yazılım prototipidir.
+Araştırma ve uygulama kapsamında sentetik ilaç talep verileri kullanılmıştır.
 
 ## Proje Ekibi
 
@@ -131,22 +130,6 @@ MİSS, araştırma yöntemlerinin kullanıcı arayüzü üzerinden çalıştır�
 
 Referans ürünlerin değiştirilmesi ve silinmesi engellenmiştir. Kullanıcı ürünlerinde Soft Delete uygulanır; geçmiş raporlar korunur. Planlama sonuçları SQLite veritabanında saklanır.
 
-## Sistem Mimarisi
-
-```mermaid
-flowchart TD
-    A["Windows masaüstü kısayolu"] --> B["PowerShell başlatıcı"]
-    B --> C["ASP.NET Core Web API"]
-    D["React kullanıcı arayüzü"] <-->|HTTP / JSON| C
-    C <-->|JSON / stdin-stdout| E["Python analiz motoru"]
-    C --> F["Entity Framework Core"]
-    F --> G[("SQLite")]
-    E --> H["ARIMA talep tahmini"]
-    E --> I["Simple Reorder / Weekly MIP"]
-    E --> J["FEFO stok simülasyonu"]
-```
-
-React uygulamasının production çıktısı ASP.NET Core üzerinden sunulur. Çalışma sırasında ayrı bir Vite geliştirme sunucusu gerekmez.
 
 ## Kullanılan Teknolojiler
 
